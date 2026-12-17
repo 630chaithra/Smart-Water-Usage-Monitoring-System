@@ -84,7 +84,22 @@ python -m pip install -r requirements.txt
 
 - Install and start MySQL Server.
 - Create a database named `smart_water_monitoring`.
-- Create the required `water_usage` table with the columns expected by the application.
+- Create a table named `water_usage` using the following SQL query:
+
+```sql
+CREATE DATABASE smart_water_monitoring;
+
+USE smart_water_monitoring;
+
+CREATE TABLE water_usage (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_name VARCHAR(100),
+    usage_date DATE,
+    water_used DECIMAL(10,2),
+    location VARCHAR(100),
+    notes TEXT
+);
+```
 
 ### 5. Configure Environment Variables
 
