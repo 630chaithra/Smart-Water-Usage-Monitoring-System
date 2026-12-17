@@ -1,4 +1,3 @@
-
 # Smart Water Usage Monitoring System
 
 ## Project Overview
@@ -7,15 +6,14 @@ The Smart Water Usage Monitoring System is a Python-based desktop application de
 
 The application helps users record, monitor, and analyze their daily water consumption. It provides a centralized way to store water usage information and view consumption records.
 
-The system also includes dashboard statistics, graphical analysis, alerts, anomaly detection, and report export functionality.
+It also includes dashboard statistics, graphical analysis, alerts, anomaly detection, daily water targets, and report export functionality.
 
 ## Features
 
 - Add and store daily water usage records.
 - View previously saved water consumption records.
 - Validate user inputs before saving records.
-- Calculate total water consumption.
-- Display average and highest water usage statistics.
+- Calculate total, average, and highest water consumption.
 - Analyze water consumption patterns.
 - Detect unusual water usage patterns.
 - Generate water usage alerts.
@@ -27,28 +25,16 @@ The system also includes dashboard statistics, graphical analysis, alerts, anoma
 
 ## Technologies Used
 
-### Programming Language
-- Python
-
-### GUI Development
-- Tkinter
-
-### Database
-- MySQL
-- MySQL Connector
-
-### Data Visualization
-- Matplotlib
-
-### Data Handling
-- Pandas
-- NumPy
-
-### Development Tools
-- Visual Studio Code
-- MySQL Workbench
-- Git
-- GitHub
+- **Programming Language:** Python
+- **GUI Development:** Tkinter
+- **Database:** MySQL, MySQL Connector
+- **Data Visualization:** Matplotlib
+- **Data Handling:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn
+- **Excel Export:** OpenPyXL
+- **PDF Export:** ReportLab
+- **Environment Configuration:** python-dotenv
+- **Development Tools:** Visual Studio Code, MySQL Workbench, Git, GitHub
 
 ## Project Structure
 
@@ -68,6 +54,8 @@ Smart-Water-Usage-Monitoring-System/
 ├── dashboard_stats.py
 ├── graphical_dashboard.py
 ├── date_filter.py
+├── test_connection.py
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
@@ -77,7 +65,7 @@ Smart-Water-Usage-Monitoring-System/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/630chaithra/Smart-Water-Usage-Monitoring-System.git
 ```
 
 ### 2. Navigate to the Project Folder
@@ -89,17 +77,32 @@ cd Smart-Water-Usage-Monitoring-System
 ### 3. Install Required Dependencies
 
 ```bash
-pip install mysql-connector-python pandas numpy matplotlib openpyxl reportlab
+python -m pip install -r requirements.txt
 ```
 
-### 4. Configure MySQL Database
+### 4. Configure the MySQL Database
 
 - Install and start MySQL Server.
 - Create a database named `smart_water_monitoring`.
-- Configure your database credentials using environment variables.
-- Ensure the required database table is created.
+- Create the required `water_usage` table with the columns expected by the application.
 
-### 5. Run the Application
+### 5. Configure Environment Variables
+
+Create a `.env` file in the project folder and add your own MySQL connection details:
+
+```env
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=smart_water_monitoring
+```
+
+Replace the example password with your local MySQL password.
+
+**Important:** Do not upload your `.env` file or database credentials to GitHub.
+
+### 6. Run the Application
 
 ```bash
 python main.py
@@ -110,6 +113,7 @@ python main.py
 The objective of this project is to help users monitor and manage their water consumption through a simple desktop application.
 
 It aims to:
+
 - Maintain daily water usage records.
 - Help users understand their consumption patterns.
 - Identify unusual water usage.
